@@ -76,6 +76,51 @@ st.markdown(
     .st-key-inner_white label {
         color: #172B27;
     }
+
+    /* Container Gambar Sampel (senada dengan header) */
+.st-key-sample_card {
+    background-color: #3E8374;
+    border-radius: 18px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 22px rgba(17, 60, 52, 0.14);
+}
+
+/* Teks judul di dalam container sampel */
+.st-key-sample_card p,
+.st-key-sample_card strong,
+.st-key-sample_card span {
+    color: #FFFFFF !important;
+}
+
+/* Badge `src/samples/` di judul agar tetap terbaca */
+.st-key-sample_card code {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    color: #E4EEEA !important;
+}
+
+/* Tombol nama file (011.jpg - 073.jpg) */
+.st-key-sample_card button {
+    background-color: #123B36 !important;
+    border: 1px solid #123B36 !important;
+    color: #E4EEEA !important;
+    border-radius: 8px !important;
+}
+
+.st-key-sample_card button p {
+    color: #E4EEEA !important;
+    font-size: 0.8rem !important;
+}
+
+.st-key-sample_card button:hover {
+    background-color: #0B2824 !important;
+    border-color: #0B2824 !important;
+}
+
+/* Sedikit sudut membulat pada thumbnail gambar */
+.st-key-sample_card img {
+    border-radius: 8px;
+}
+
     </style>
     """,
     unsafe_allow_html=True,
@@ -272,25 +317,26 @@ if page == "Klasifikasi Gambar":
             image_caption = f"File unggahan: {uploaded.name}"
 
     with col_sample:
-        st.markdown("**Atau Pilih Gambar Sampel (`src/samples/`)**")
-        sample_paths = get_sample_images()
-        if sample_paths:
-            if "chosen_sample" not in st.session_state:
-                st.session_state.chosen_sample = None
+        with st.container(key="sample_card"):
+            st.markdown("**Atau Pilih Gambar Sampel (`src/samples/`)**")
+            sample_paths = get_sample_images()
+            if sample_paths:
+                if "chosen_sample" not in st.session_state:
+                    st.session_state.chosen_sample = None
 
-            cols = st.columns(len(sample_paths))
-            for idx, p in enumerate(sample_paths):
-                with cols[idx]:
-                    st.image(str(p), use_container_width=True)
-                    if st.button(p.name, key=f"sample_{p.name}", use_container_width=True):
-                        st.session_state.chosen_sample = str(p)
+                cols = st.columns(len(sample_paths))
+                for idx, p in enumerate(sample_paths):
+                    with cols[idx]:
+                        st.image(str(p), use_container_width=True)
+                        if st.button(p.name, key=f"sample_{p.name}", use_container_width=True):
+                            st.session_state.chosen_sample = str(p)
 
-            if uploaded is None and st.session_state.chosen_sample:
-                sample_p = Path(st.session_state.chosen_sample)
-                selected_image = Image.open(sample_p).convert("RGB")
-                image_caption = f"Sampel: {sample_p.name}"
-        else:
-            st.info("Tidak ada gambar ditemukan di folder `src/samples/`.")
+                if uploaded is None and st.session_state.chosen_sample:
+                    sample_p = Path(st.session_state.chosen_sample)
+                    selected_image = Image.open(sample_p).convert("RGB")
+                    image_caption = f"Sampel: {sample_p.name}"
+            else:
+                st.info("Tidak ada gambar ditemukan di folder `src/samples/`.")
 
     if selected_image is not None:
         st.markdown("### Input Gambar")
