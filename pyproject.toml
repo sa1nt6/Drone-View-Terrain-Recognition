@@ -1,0 +1,15 @@
+[project]
+name = "Final-ExamLab"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "rii", email = "muh.fahri.ar@gmail.com"},
+]
+dependencies = ["streamlit==1.69.0", "tensorflow>=2.22.1", "scikit-learn>=1.10.0", "joblib>=1.6.0"]
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+
+
+[tool.pdm]
+distribution = false

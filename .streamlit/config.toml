@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#3E8374"
+backgroundColor = "#A8CFB6"
+secondaryBackgroundColor = "#EDF2F7"
+textColor = "#113C34"
+font = "sans serif"                   # bawaan: "sans serif", "serif", "monospace"
