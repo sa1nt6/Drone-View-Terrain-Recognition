@@ -1,6 +1,8 @@
-# **Drone-View Terrain Recognition:**
+Machine Learning Laboratory Final Exam<br>
+NAMA : M. Fahri Aulia Rahman<br>
+NIM : 202510370110005
 
-# **Evaluating MobileNetV2 and ResNet50 on Aerial Imagery**
+# **Drone-View Terrain Recognition: Evaluating MobileNetV2 and ResNet50 on Aerial Imagery**
 
 # **Latar Belakang**
 
